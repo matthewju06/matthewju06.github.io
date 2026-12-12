@@ -1,3 +1,35 @@
+import type { Metadata } from "next";
+
+export const siteUrl = "https://matthewju.com";
+export const siteDescription =
+  "CS & Statistics student at UIUC building reliable full-stack apps, data pipelines, and AI-powered tools.";
+
+// Link-preview image (public/og.png): name, major, school, tagline, and the instant-print photo.
+const ogImage = {
+  url: "/og.png",
+  width: 1200,
+  height: 630,
+  alt: "Matthew Ju, Computer Science & Statistics at UIUC",
+};
+
+// Metadata for a page: its own title in the tab and in link previews, plus the shared
+// description and preview image.
+export function pageMetadata(title: string, path: string): Metadata {
+  return {
+    title,
+    description: siteDescription,
+    openGraph: {
+      title,
+      description: siteDescription,
+      url: path,
+      siteName: "Matthew Ju",
+      type: "website",
+      images: [ogImage],
+    },
+    twitter: { card: "summary_large_image", title, description: siteDescription, images: [ogImage] },
+  };
+}
+
 export type SiteLink = {
   label: string;
   href: string;
@@ -25,23 +57,67 @@ export const profile = {
 };
 
 export const nav = [
-  { id: "about", label: "About" },
-  { id: "education", label: "Education" },
-  { id: "experience", label: "Experience" },
-  { id: "projects", label: "Projects" },
-  { id: "skills", label: "Skills" },
+  { id: "about", label: "About", href: "/" },
+  { id: "internships", label: "Internships", href: "/internships/" },
+  { id: "projects", label: "Projects", href: "/projects/" },
+  { id: "skills", label: "Skills", href: "/skills/" },
 ] as const;
+
+export const contactLinks = profile.links.filter((link) => link.label !== "Resume");
 
 export const about = {
   lead: "I'm Matthew, a Computer Science & Statistics student at UIUC.",
+  campusInvolvement: [
+    {
+      org: "CUBE Consulting",
+      kind: "Engineering Consulting",
+      roles: [{ title: "Technical Consultant", date: "Jan 2025 – Dec 2025" }],
+    },
+    {
+      org: "Ascend UIUC",
+      kind: "Professional and Business",
+      roles: [
+        { title: "Member", date: "Aug 2025 – Present" },
+        { title: "Fam Head", date: "Jan 2026 – May 2026" },
+      ],
+    },
+    {
+      org: "Psi Eta Mu",
+      kind: "Information Sciences Fraternity",
+      roles: [{ title: "Member", date: "Aug 2026 – Present" }],
+    },
+  ],
+  body: "I build full-stack applications and data pipelines, with a focus on making them reliable and secure. Lately I've been building with AI, focusing on the engineering that makes model output trustworthy.",
 };
 
 export const education = {
   school: "University of Illinois Urbana-Champaign",
+  major: "Computer Science & Statistics",
   date: "Expected May 2028",
-  degree: "B.S. in Computer Science & Statistics, GPA 3.77/4.00",
-  coursework:
-    "Data Structures, Computer Architecture, Systems Programming, Databases, Probability & Statistics",
+  degree: "B.S. in Computer Science & Statistics",
+  gpa: "3.77/4.00",
+  coursework: [
+    {
+      group: "Computer Science",
+      courses: [
+        { name: "Data Structures", code: "CS 225" },
+        { name: "Systems Programming", code: "CS 341" },
+        { name: "Database Systems", code: "CS 411" },
+        { name: "Applied Machine Learning", code: "CS 441" },
+        { name: "Computer Architecture", code: "CS 233" },
+        { name: "Software Design Lab", code: "CS 222" },
+      ],
+    },
+    {
+      group: "Statistics & Math",
+      courses: [
+        { name: "Statistics & Probability I & II", code: "STAT 400, 410" },
+        { name: "Statistical Modeling I & II", code: "STAT 425, 426" },
+        { name: "Numerical Methods", code: "CS 357" },
+        { name: "Linear Algebra with Computational Applications", code: "MATH 257" },
+      ],
+    },
+  ],
 };
 
 export const experience = [
@@ -50,7 +126,7 @@ export const experience = [
     date: "May 2026 – Aug 2026",
     role: "Software Engineering Intern, Johnston, Iowa",
     paragraphs: [
-      "Refactored 13 ASP.NET Core controllers into a layered service architecture, adding pagination, response DTOs, Entra ID JWT auth on previously open endpoints, and a file-path traversal fix. Added 8 Playwright suites and 10+ xUnit tests as Azure DevOps predeployment gates, and rebuilt 8 Angular pages with Material, AG Grid, and new API endpoints.",
+      "Helped rebuild a greenhouse scheduling app as a full-stack engineer, working across the ASP.NET Core backend and Angular frontend. I focused on making it dependable: restructuring the backend, securing open endpoints, closing a security hole, and setting up automated tests that had to pass before every deploy.",
     ],
   },
   {
@@ -58,7 +134,7 @@ export const experience = [
     date: "Jun 2024 – Aug 2024",
     role: "Data Engineering Intern, North Chicago, Illinois",
     paragraphs: [
-      "Built a Python pipeline to extract and visualize industrial sensor data, cutting processing time by 50%, with moving-average and median filters for streaming anomaly detection.",
+      "Built an automated data pipeline that pulled live readings from lab equipment, logged them, and flagged slowdowns that signaled a machine clog. It replaced manual monitoring and gave scientists back about half the time they spent watching experiments.",
     ],
   },
 ];
@@ -69,14 +145,13 @@ export const projects: {
   stack: string;
   paragraphs: string[];
   links: SiteLink[];
-  note?: string;
 }[] = [
   {
     id: "pearlmetric",
     name: "PearlMetric",
     stack: "C#, ASP.NET Core, Python, FastAPI, Angular, PostgreSQL, OpenCV, Docker",
     paragraphs: [
-      "Dental shade MVP: Angular, an ASP.NET Core gateway, and a FastAPI service that segments a tooth region and matches it to 16 Vita shades with OpenCV and CIEDE2000. 17 authenticated endpoints on a 6-table PostgreSQL schema, 50+ tests, and Docker Compose with Caddy.",
+      "Tracks tooth shade changes from photos. An OpenCV service segments the tooth and matches it to 16 Vita shades using CIEDE2000 color distance, behind an authenticated API with 50+ tests.",
     ],
     links: [
       {
@@ -90,7 +165,7 @@ export const projects: {
     name: "ListingLab",
     stack: "FastAPI, Angular, PostgreSQL, Redis, Vercel",
     paragraphs: [
-      "eBay price research on Vercel. Concurrent Browse API requests dedupe up to 400 listings, with Redis caching, per-IP rate limits, and a locked OAuth refresh. Tukey IQR and log-gap segmentation suggest buying ranges, and ECharts charts link to the table.",
+      "Helps resellers price items from up to 400 eBay listings per search. Tukey IQR filtering and log-gap segmentation suggest buying ranges, with Redis caching, per-IP rate limits, and a locked OAuth refresh across serverless instances.",
     ],
     links: [
       {
@@ -110,7 +185,7 @@ export const projects: {
     name: "Tailor",
     stack: "TypeScript, Next.js, React, IndexedDB, Vercel AI SDK, LaTeX",
     paragraphs: [
-      "Next.js resume editor. Resume data is stored in IndexedDB across 7 tables, with JSON import and export, and AI edits are reviewed before they are saved. Zod checks structure on 25+ models, and a LaTeX parser plus the TeXLive API compile the PDF.",
+      "Tailors your resume to a job listing with AI, without letting the model make things up. Code validates every suggested edit against your real experience with Zod schemas, and you approve each change before it's saved.",
     ],
     links: [
       {
@@ -127,7 +202,6 @@ export const projects: {
       "A Python MCP server for current conditions, forecasts, and alerts across 48,000+ cities.",
     ],
     links: [],
-    note: "GitHub coming soon",
   },
   {
     name: "Locked In Toolbox",
