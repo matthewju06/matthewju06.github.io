@@ -66,15 +66,17 @@ export const nav = [
 export const contactLinks = profile.links.filter((link) => link.label !== "Resume");
 
 export const about = {
-  lead: "I'm Matthew, a Computer Science & Statistics student at UIUC.",
+  lead: "Computer Science & Statistics student at UIUC.",
   campusInvolvement: [
     {
       org: "CUBE Consulting",
+      logo: "/assets/logos/cube.png",
       kind: "Engineering Consulting",
       roles: [{ title: "Technical Consultant", date: "Jan 2025 – Dec 2025" }],
     },
     {
       org: "Ascend UIUC",
+      logo: "/assets/logos/ascend.png",
       kind: "Professional and Business",
       roles: [
         { title: "Member", date: "Aug 2025 – Present" },
@@ -83,6 +85,7 @@ export const about = {
     },
     {
       org: "Psi Eta Mu",
+      logo: "/assets/logos/psi-eta-mu.png",
       kind: "Information Sciences Fraternity",
       roles: [{ title: "Member", date: "Aug 2026 – Present" }],
     },
@@ -92,6 +95,7 @@ export const about = {
 
 export const education = {
   school: "University of Illinois Urbana-Champaign",
+  logo: "/assets/logos/uiuc.png",
   major: "Computer Science & Statistics",
   date: "Expected May 2028",
   degree: "B.S. in Computer Science & Statistics",
@@ -123,16 +127,20 @@ export const education = {
 export const experience = [
   {
     org: "Corteva",
+    logo: "/assets/logos/corteva.png",
     date: "May 2026 – Aug 2026",
-    role: "Software Engineering Intern, Johnston, Iowa",
+    role: "Software Engineering Intern",
+    location: "Johnston, Iowa",
     paragraphs: [
       "Helped rebuild a greenhouse scheduling app as a full-stack engineer, working across the ASP.NET Core backend and Angular frontend. I focused on making it dependable: restructuring the backend, securing open endpoints, closing a security hole, and setting up automated tests that had to pass before every deploy.",
     ],
   },
   {
     org: "AbbVie",
+    logo: "/assets/logos/abbvie.png",
     date: "Jun 2024 – Aug 2024",
-    role: "Data Engineering Intern, North Chicago, Illinois",
+    role: "Data Engineering Intern",
+    location: "North Chicago, Illinois",
     paragraphs: [
       "Built an automated data pipeline that pulled live readings from lab equipment, logged them, and flagged slowdowns that signaled a machine clog. It replaced manual monitoring and gave scientists back about half the time they spent watching experiments.",
     ],

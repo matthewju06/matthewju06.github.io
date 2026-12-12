@@ -3,7 +3,7 @@
 import { useLayoutEffect, useRef } from "react";
 
 // Elements that are "drawn" rather than written: revealed when the writing reaches them.
-const DRAWN = ".brush-t, .brush-b, svg, .border, .print";
+const DRAWN = ".brush-t, .brush-b, svg, .border, .print, .sticker";
 // Roughly 1ms per character, kept between 0.7s and 2.2s whatever the page length.
 const MS_PER_CHAR = 0.9;
 const MIN_MS = 700;

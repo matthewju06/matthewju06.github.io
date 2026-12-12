@@ -140,7 +140,21 @@ html {
 }
 
 /* Hiding is instant; only the reveal (removing .undrawn) animates. */
-svg.undrawn,
+/* Coursework loops draw themselves around the course (left-to-right reveal) once it has
+   been written. A dash animation can't be used: it breaks with non-scaling strokes. */
+.hand-circle {
+  opacity: 0.55;
+  clip-path: inset(-20% -10% -20% -10%);
+  transition: clip-path 450ms ease-out;
+}
+
+.hand-circle.undrawn {
+  opacity: 0.55;
+  clip-path: inset(-20% 110% -20% -10%);
+  transition: none;
+}
+
+svg.undrawn:not(.hand-circle),
 .border.undrawn {
   opacity: 0;
   transition: none;
@@ -151,14 +165,21 @@ svg,
   transition: opacity 250ms ease-out;
 }
 
-/* The print drops into place when the writing reaches it. */
-.print {
+/* Logo stickers: a soft shadow lifting the die-cut edge off the paper. */
+.sticker {
+  filter: drop-shadow(0 1px 1px rgba(42, 38, 35, 0.2)) drop-shadow(1px 3px 4px rgba(42, 38, 35, 0.16));
+}
+
+/* The print and stickers drop into place when the writing reaches them. */
+.print,
+.sticker {
   transition:
     opacity 450ms ease-out,
     translate 450ms ease-out;
 }
 
-.print.undrawn {
+.print.undrawn,
+.sticker.undrawn {
   opacity: 0;
   translate: 0 12px;
   transition: none;
